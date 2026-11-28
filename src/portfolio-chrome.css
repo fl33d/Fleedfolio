@@ -590,3 +590,28 @@
 @media (prefers-reduced-motion: reduce) {
   .dock-hide, .dock-reopen { transition: none; }
 }
+
+
+/* The reopen control must remain visibly opaque even when global .chrome
+   or theme styles are applied. Keep this separate from the dock's glass. */
+.app button.dock-reopen.chrome {
+  background: #202326 !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 12px 38px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.12) !important;
+}
+.app button.dock-reopen.chrome:hover {
+  background: #292d30 !important;
+  border-color: rgba(255,255,255,.42) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+.app button.dock-reopen.chrome > span,
+.app button.dock-reopen.chrome > svg {
+  color: #fff !important;
+  opacity: 1 !important;
+}
