@@ -498,3 +498,83 @@
 @media (prefers-reduced-motion: reduce) {
   .app .dock-publish { transition: none; }
 }
+
+
+/* Hideable editor dock and resilient mobile sizing. */
+.dock-hide,
+.dock-reopen {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 .55rem;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  color: #e9eee7;
+  background: rgba(255,255,255,.07);
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.dock-hide:hover,
+.dock-reopen:hover {
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.28);
+}
+.dock-hide:focus-visible,
+.dock-reopen:focus-visible {
+  outline: 2px solid var(--accent-c);
+  outline-offset: 3px;
+}
+.dock-reopen {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(25,27,30,.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 12px 38px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.14);
+  color: #f4f4ef;
+  font: 500 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@media (max-width: 640px) {
+  .app .dock.chrome {
+    width: max-content;
+    max-width: calc(100vw - 12px);
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding: 5px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .app .dock .el-root,
+  .app .dock .cz,
+  .app .dock .dock-toggle,
+  .app .dock .dock-hide,
+  .app .dock .dock-publish {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .app .dock .el-trigger {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    min-width: 46px;
+    min-height: 38px;
+    justify-content: center;
+    padding-inline: 11px;
+    white-space: nowrap;
+  }
+  .app .dock .el-trigger-text { display: inline !important; }
+  .app .dock .dock-action-label { display: none; }
+  .app .dock .dock-toggle button { min-width: 38px; padding: 9px; }
+  .app .dock .dock-publish { min-width: 40px; min-height: 38px; justify-content: center; padding: 9px; }
+  .app .dock .dock-hide { min-width: 34px; min-height: 38px; padding-inline: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-hide, .dock-reopen { transition: none; }
+}
