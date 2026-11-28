@@ -515,12 +515,15 @@
   border-radius: 10px;
   color: #e9eee7;
   background: rgba(255,255,255,.07);
-  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  transition: background .18s var(--fleed-spring), border-color .18s var(--fleed-spring),
+              transform .22s var(--fleed-spring), box-shadow .2s;
 }
 .dock-hide:hover,
 .dock-reopen:hover {
-  background: rgba(255,255,255,.15);
+  background: rgba(25,27,26,.94);
   border-color: rgba(255,255,255,.28);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 38px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.16);
 }
 .dock-hide:focus-visible,
 .dock-reopen:focus-visible {
