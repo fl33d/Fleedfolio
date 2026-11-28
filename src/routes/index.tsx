@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { Eye, PenLine, Send } from 'lucide-react'
+import { Eye, PanelBottomClose, PanelBottomOpen, PenLine, Send } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Customize } from '@/components/portfolio/Customize'
@@ -42,6 +42,8 @@ function Editor() {
   const [shareOpen, setShareOpen] = useState(false)
   const [tourOpen, setTourOpen] = useState(false)
   const [hydrated, setHydrated] = useState(false)
+  const [dockHidden, setDockHidden] = useState(false)
+  const [dockPreferenceReady, setDockPreferenceReady] = useState(false)
   const storageWarningShown = useRef(false)
 
   // The first page is the editor. The walkthrough is discoverable through
@@ -55,6 +57,25 @@ function Editor() {
       // Still allow the guide to close if local storage is blocked.
     }
   }
+
+  // Restore the dock preference without overwriting it during the initial read.
+  useEffect(() => {
+    try {
+      setDockHidden(localStorage.getItem('fleedfolio:dock-hidden') === '1')
+    } catch {
+      // The dock remains visible when browser storage is unavailable.
+    }
+    setDockPreferenceReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (!dockPreferenceReady) return
+    try {
+      localStorage.setItem('fleedfolio:dock-hidden', dockHidden ? '1' : '0')
+    } catch {
+      // Hiding still works for this session when storage is unavailable.
+    }
+  }, [dockHidden, dockPreferenceReady])
 
   // Restore the in-progress draft from this browser
   useEffect(() => {
@@ -187,7 +208,7 @@ function Editor() {
       )}
 
       {/* Floating dock */}
-      <div className="dock chrome">
+      {!dockHidden ? <div className="dock chrome">
         <div className="dock-toggle" role="group" aria-label="Editor mode">
           <span className={cn('dock-toggle-pill', !editing && 'is-right')} />
           <button type="button" aria-label="Edit portfolio" title="Edit" aria-pressed={editing && !cvOpen} onClick={() => switchMode(true)}>
@@ -204,11 +225,17 @@ function Editor() {
             onPreviewCv={() => setCvOpen(true)} onHelp={() => setTourOpen(true)} onResetDraft={reset} />
         )}
 
+        <button type="button" className="dock-hide" aria-label="Hide editor dock" title="Hide dock" onClick={() => setDockHidden(true)}>
+          <PanelBottomClose className="size-4" aria-hidden="true" />
+        </button>
         <button className="dock-publish" aria-label={publishing ? 'Publishing portfolio' : published ? 'Update portfolio' : 'Publish portfolio'} title={published ? 'Update portfolio' : 'Publish portfolio'} onClick={() => { void publish() }} disabled={publishing}>
           <Send className={cn('size-4', publishing && 'animate-pulse')} aria-hidden="true" />
           <span className="dock-action-label">{publishing ? 'Publishing…' : published ? 'Update' : 'Publish'}</span>
         </button>
-      </div>
+      </div> : <button type="button" className="dock-reopen chrome" aria-label="Show editor dock" title="Show dock" onClick={() => setDockHidden(false)}>
+        <PanelBottomOpen className="size-4" aria-hidden="true" />
+        <span>Show tools</span>
+      </button>}
 
       {/* Separate layer: floating sheets do not inherit the dock backdrop root. */}
       <div id="fleed-overlay-root" />
