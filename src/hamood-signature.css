@@ -1,49 +1,673 @@
-/* Hamood signature — app chrome only. The creator's portfolio canvas and palette remain theirs. */
+/* Hamood signature — Fleedfolio's studio chrome.
+   The portfolio remains the creator's canvas; this file styles only the app shell. */
+
+:root {
+  --hf-ink: #09090b;
+  --hf-soft: #111114;
+  --hf-raised: #19191d;
+  --hf-paper: #f7f7f8;
+  --hf-muted: #a6a6af;
+  --hf-quiet: #73737d;
+  --hf-slate: #a7abc2;
+  --hf-ease: cubic-bezier(.22,.72,.2,1);
+  --hf-spring: cubic-bezier(.2,1.12,.32,1);
+}
+
 .app .chrome {
   --accent-c: #a7abc2;
   --accent-t: #a7abc2;
   --dim: rgba(247,247,248,.76);
   --faint: rgba(247,247,248,.48);
   --hair: rgba(247,247,248,.14);
-  --ease: cubic-bezier(.22,.72,.2,1);
+  --ease: var(--hf-ease);
 }
-.app .dock.chrome, .app .dock-reopen.chrome {
-  background: rgba(17,17,20,.82);
-  border-color: rgba(247,247,248,.19);
-  box-shadow: inset 0 1px rgba(255,255,255,.10), 0 24px 64px rgba(0,0,0,.30);
-  -webkit-backdrop-filter: blur(30px) saturate(1.28);
-  backdrop-filter: blur(30px) saturate(1.28);
+
+/* ── The dock: one compact instrument, three understandable groups ── */
+.app .dock.chrome {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  z-index: 70;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid rgba(247,247,248,.17);
+  border-radius: 21px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), transparent 43%),
+    rgba(17,17,20,.84);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.10),
+    0 22px 62px rgba(0,0,0,.34),
+    0 3px 12px rgba(0,0,0,.16);
+  -webkit-backdrop-filter: blur(30px) saturate(1.35);
+  backdrop-filter: blur(30px) saturate(1.35);
+  isolation: isolate;
+  animation: hf-dock-arrive .42s var(--hf-spring) .15s both;
 }
-.app .dock-toggle { border-color: rgba(247,247,248,.14); background: rgba(255,255,255,.045); }
-.app .dock-toggle button { color: rgba(247,247,248,.72); }
-.app .dock-toggle button[aria-pressed=true] { color: #fff; }
-.app .dock-toggle-pill { background: rgba(167,171,194,.18); box-shadow: inset 0 1px rgba(255,255,255,.08); }
-.app .dock button:focus-visible, .app .dock-reopen:focus-visible {
+@keyframes hf-dock-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.app .dock-mode-group,
+.app .dock-tools,
+.app .dock-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+.app .dock-mode-group {
+  padding: 3px;
+  border: 1px solid rgba(247,247,248,.11);
+  border-radius: 15px;
+  background: rgba(0,0,0,.17);
+}
+.app .dock-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+}
+.app .dock-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 23%;
+  bottom: 23%;
+  width: 1px;
+  translate: -50% 0;
+  background: rgba(247,247,248,.14);
+  pointer-events: none;
+}
+.app .dock-toggle-pill {
+  position: absolute;
+  z-index: 0;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  border: 1px solid rgba(247,247,248,.08);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+  box-shadow: inset 0 1px rgba(255,255,255,.075), 0 2px 8px rgba(0,0,0,.12);
+  transition: transform .48s var(--hf-ease), background .3s ease;
+}
+.app .dock-toggle-pill.is-right { transform: translateX(100%); }
+.app .dock-toggle button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 76px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px 3px;
+  border-radius: 9px;
+  color: rgba(247,247,248,.68);
+  background: transparent;
+  font: 550 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  transition: color .22s ease, transform .28s var(--hf-spring);
+}
+.app .dock-toggle button[aria-pressed=true] { color: #f7f7f8; }
+.app .dock-toggle button:hover { color: #fff; }
+.app .dock-toggle button:active { transform: scale(.97); }
+.app .dock-toggle button svg { width: 15px; height: 15px; stroke-width: 1.8; }
+
+/* The single state mark changes shape instead of multiplying sparkle decoration. */
+.app .dock-morph-mark {
+  position: absolute;
+  z-index: 2;
+  left: 25%;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  translate: -50% 0;
+  background: var(--hf-slate);
+  clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%);
+  filter: drop-shadow(0 0 4px rgba(167,171,194,.48));
+  pointer-events: none;
+  transition:
+    left .48s var(--hf-ease),
+    clip-path .48s var(--hf-ease),
+    transform .48s var(--hf-ease),
+    background .3s ease,
+    opacity .2s ease;
+}
+.app .dock-morph-mark.is-preview {
+  left: 75%;
+  transform: rotate(45deg) scale(.9);
+  clip-path: polygon(50% 4%, 78% 22%, 96% 50%, 78% 78%, 50% 96%, 22% 78%, 4% 50%, 22% 22%);
+}
+.app .dock:has(.el-trigger[aria-expanded=true]) .dock-morph-mark {
+  transform: rotate(22.5deg) scale(.92);
+  clip-path: polygon(50% 0%, 70% 30%, 100% 50%, 70% 70%, 50% 100%, 30% 70%, 0% 50%, 30% 30%);
+  background: #d5d6e2;
+}
+.app .dock:has(.cz-trigger[aria-expanded=true]) .dock-morph-mark {
+  transform: rotate(45deg) scale(.86);
+  clip-path: polygon(50% 6%, 82% 18%, 94% 50%, 82% 82%, 50% 94%, 18% 82%, 6% 50%, 18% 18%);
+  background: #c6c8d8;
+}
+.app .dock[data-cv-open=true] .dock-morph-mark { opacity: .35; }
+
+.app .dock-sep {
+  display: block;
+  width: 1px;
+  height: 21px;
+  flex: 0 0 1px;
+  background: rgba(247,247,248,.13);
+}
+.app .dock-tools { gap: 4px; }
+.app .dock-actions { gap: 5px; padding-left: 1px; }
+.app .dock .cz-trigger,
+.app .dock .dock-hide {
+  display: inline-flex;
+  min-width: 38px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: rgba(247,247,248,.78);
+  font: 550 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    transform .28s var(--hf-spring),
+    box-shadow .2s ease;
+}
+.app .dock .cz-trigger:hover,
+.app .dock .cz-trigger.is-open,
+.app .dock .cz-trigger[aria-expanded=true] {
+  color: #fff;
+  border-color: rgba(247,247,248,.13);
+  background: rgba(247,247,248,.075);
+  box-shadow: inset 0 1px rgba(255,255,255,.045);
+}
+.app .dock .cz-trigger svg { width: 16px; height: 16px; stroke-width: 1.75; }
+.app .dock .cz-trigger-dot { display: none; }
+.app .dock .el-trigger { gap: 7px; }
+.app .dock .el-trigger-icon { width: 16px; height: 16px; stroke-width: 1.9; }
+.app .dock .dock-hide {
+  width: 34px;
+  min-width: 34px;
+  padding: 0;
+  color: rgba(247,247,248,.53);
+}
+.app .dock .dock-hide:hover {
+  color: #f7f7f8;
+  border-color: rgba(247,247,248,.10);
+  background: rgba(247,247,248,.065);
+}
+.app .dock .dock-hide svg { width: 15px; height: 15px; stroke-width: 1.7; }
+.app .dock .dock-publish {
+  display: inline-flex;
+  min-width: 92px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 1px solid rgba(247,247,248,.92);
+  border-radius: 13px;
+  background: #dedee2;
+  color: #111114;
+  box-shadow: inset 0 1px rgba(255,255,255,.55), 0 2px 8px rgba(0,0,0,.12);
+  font: 650 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .28s var(--hf-spring),
+    box-shadow .2s ease;
+}
+.app .dock .dock-publish:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #f7f7f8;
+  border-color: #fff;
+  box-shadow: 0 5px 16px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.7);
+}
+.app .dock .dock-publish:active:not(:disabled) { transform: scale(.98); }
+.app .dock .dock-publish:disabled {
+  cursor: progress;
+  opacity: .68;
+  box-shadow: none;
+}
+.app .dock .dock-publish svg { width: 15px; height: 15px; stroke-width: 1.9; }
+.app .dock .dock-publish:focus-visible,
+.app .dock .dock-hide:focus-visible,
+.app .dock .cz-trigger:focus-visible,
+.app .dock .dock-toggle button:focus-visible {
+  outline: 2px solid #c5c7d8;
+  outline-offset: 3px;
+}
+.app .dock-reopen.chrome {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 15px 0 12px;
+  border: 1px solid rgba(247,247,248,.18);
+  border-radius: 15px;
+  background: rgba(17,17,20,.84);
+  color: #dedee2;
+  box-shadow: inset 0 1px rgba(255,255,255,.09), 0 14px 38px rgba(0,0,0,.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  backdrop-filter: blur(24px) saturate(1.25);
+  font: 550 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.app .dock-reopen-mark {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  background: #a7abc2;
+  clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%);
+  transition: transform .35s var(--hf-spring), clip-path .35s var(--hf-ease);
+}
+.app .dock-reopen:hover .dock-reopen-mark {
+  transform: rotate(45deg) scale(.9);
+  clip-path: polygon(50% 4%, 78% 22%, 96% 50%, 78% 78%, 50% 96%, 22% 78%, 4% 50%, 22% 22%);
+}
+.app .dock-reopen:focus-visible { outline: 2px solid #a7abc2; outline-offset: 3px; }
+
+/* ── The two shelves: a shared glass material, different content jobs ── */
+#fleed-overlay-root { position: relative; z-index: 120; }
+.cz-panel.fleed-customize-panel {
+  color: #f2f2f5;
+  border: 1px solid rgba(247,247,248,.17);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%),
+    rgba(17,17,20,.91);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.09),
+    0 28px 82px rgba(0,0,0,.44);
+  -webkit-backdrop-filter: blur(34px) saturate(1.32);
+  backdrop-filter: blur(34px) saturate(1.32);
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+  --ink: #f7f7f8;
+  --dim: #dedee2;
+  --faint: #a6a6af;
+  --hair: rgba(247,247,248,.15);
+  scrollbar-color: rgba(247,247,248,.25) transparent;
+}
+.fleed-customize-panel .cz-panel-heading,
+.fleed-elements-panel .el-compact-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(247,247,248,.11);
+}
+.fleed-customize-panel .cz-panel-intro > span {
+  display: block;
+  color: #f7f7f8;
+  font: 400 clamp(1.85rem,4vw,2.3rem)/.98 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.045em;
+}
+.fleed-customize-panel .cz-panel-intro > p {
+  max-width: 26rem;
+  margin-top: 8px;
+  color: #a6a6af;
+  font: 400 12px/1.6 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+}
+.fleed-customize-panel .cz-sheet-close {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(247,247,248,.13);
+  border-radius: 12px;
+  background: rgba(247,247,248,.055);
+  color: #dedee2;
+  transition: background .2s ease, transform .3s var(--hf-spring), color .2s ease;
+}
+.fleed-customize-panel .cz-sheet-close:hover {
+  transform: rotate(8deg);
+  color: #fff;
+  background: rgba(247,247,248,.11);
+}
+.fleed-customize-panel .cz-depth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(247,247,248,.09);
+  border-radius: 14px;
+  background: rgba(0,0,0,.22);
+}
+.fleed-customize-panel .cz-depth-tabs > button {
+  min-height: 41px;
+  border-radius: 10px;
+  color: #a6a6af;
+  font: 550 12px/1.2 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.fleed-customize-panel .cz-depth-tabs > button[aria-selected=true] {
+  color: #111114;
+  background: #e7e7ea;
+  box-shadow: 0 2px 9px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.55);
+}
+.fleed-customize-panel .cz-depth-tabs > button:not([aria-selected=true]):hover {
+  color: #f7f7f8;
+  background: rgba(247,247,248,.07);
+}
+.fleed-customize-panel .cz-sheet-page {
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+}
+.fleed-customize-panel .cz-sheet-page[hidden] { display: none !important; }
+.fleed-customize-panel .cz-title {
+  color: #dedee2;
+  font: 600 11px/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .035em;
+  text-transform: none;
+}
+.fleed-customize-panel .cz-looks {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 9px;
+  margin: 0 -3px;
+  padding: 3px 3px 9px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(247,247,248,.25) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.fleed-customize-panel .cz-look {
+  flex: 0 0 clamp(94px,22vw,116px);
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  padding: 6px;
+  scroll-snap-align: start;
+  border: 1px solid rgba(247,247,248,.13);
+  border-radius: 13px;
+  background: rgba(247,247,248,.04);
+  transition: transform .25s var(--hf-spring), border-color .2s, background .2s;
+}
+.fleed-customize-panel .cz-look[aria-pressed=true] {
+  border-color: rgba(198,200,219,.72);
+  background: rgba(167,171,194,.10);
+  box-shadow: inset 0 1px rgba(255,255,255,.08);
+}
+.fleed-customize-panel .cz-look-title {
+  color: #f2f2f5;
+  font: 600 11px/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+}
+.fleed-customize-panel .cz-look-hint {
+  color: #a6a6af;
+  font: 400 10px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-customize-panel .cz-look-preview { height: 66px; border-radius: 9px; }
+.fleed-customize-panel .cz-palettes {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 7px;
+}
+.fleed-customize-panel .cz-palette {
+  min-width: 0;
+  min-height: 67px;
+  gap: 6px;
+  padding: 8px 5px;
+  border: 1px solid rgba(247,247,248,.13);
+  border-radius: 11px;
+  background: rgba(247,247,248,.04);
+}
+.fleed-customize-panel .cz-palette-aa { font-size: 20px; }
+.fleed-customize-panel .cz-palette-name {
+  color: #dedee2;
+  font: 550 10px/1.2 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fleed-customize-panel .cz-group { gap: 8px; min-width: 0; }
+.fleed-customize-panel .cz-accents { gap: 9px; }
+.fleed-customize-panel .cz-accent {
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+  border: 1px solid rgba(247,247,248,.14);
+}
+.fleed-customize-panel .cz-surface-options { gap: 7px; }
+.fleed-customize-panel .cz-surface-options button {
+  min-height: 37px;
+  border: 1px solid rgba(247,247,248,.15);
+  border-radius: 999px;
+  background: rgba(247,247,248,.055);
+  color: #dedee2;
+  font: 500 11px "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-customize-panel .cz-advanced { margin: 0; }
+.fleed-customize-panel .cz-advanced > summary {
+  padding-top: 16px;
+  color: #dedee2;
+  font: 600 12px "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-customize-panel .cz-advanced-content { padding-top: 14px; }
+.fleed-customize-panel .cz-utility {
+  min-height: 41px;
+  border-color: rgba(247,247,248,.13);
+  border-radius: 11px;
+  font: 500 11px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-customize-panel :is(button,input,textarea,summary):focus-visible {
   outline: 2px solid #a7abc2;
   outline-offset: 3px;
 }
-.app .dock-publish {
-  border-color: rgba(222,222,226,.75);
-  background: #dedee2;
+.fleed-elements-panel .el-compact-heading > span {
+  color: #f7f7f8;
+  font: 400 2rem/.98 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.04em;
+}
+.fleed-elements-panel .el-search {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid rgba(247,247,248,.14);
+  border-radius: 12px;
+  background: rgba(247,247,248,.055);
+  color: #a6a6af;
+}
+.fleed-elements-panel .el-search:focus-within {
+  border-color: rgba(167,171,194,.68);
+  background: rgba(247,247,248,.075);
+  box-shadow: 0 0 0 3px rgba(167,171,194,.08);
+}
+.fleed-elements-panel .el-search input {
+  width: 100%;
+  min-width: 0;
+  color: #f7f7f8;
+  background: transparent;
+  font: 400 12px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-elements-panel .el-search input::placeholder { color: #73737d; }
+.fleed-elements-panel .cz-depth-tabs { margin-top: -2px; }
+.fleed-elements-panel .el-options {
+  display: grid;
+  gap: 5px;
+}
+.fleed-elements-panel .el-option-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 11px;
+  border: 1px solid rgba(247,247,248,.09);
+  border-radius: 12px;
+  background: rgba(247,247,248,.035);
+  transition: background .2s ease, border-color .2s ease, transform .25s var(--hf-spring);
+}
+.fleed-elements-panel .el-option-row:hover {
+  transform: translateX(2px);
+  border-color: rgba(247,247,248,.17);
+  background: rgba(247,247,248,.07);
+}
+.fleed-elements-panel .el-option-copy { display: grid; gap: 3px; min-width: 0; }
+.fleed-elements-panel .el-option-copy strong {
+  color: #f2f2f5;
+  font: 550 12px/1.3 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-elements-panel .el-option-copy small {
+  color: #a6a6af;
+  font: 400 10px/1.45 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.fleed-elements-panel .el-option-action {
+  flex: 0 0 auto;
+  min-width: 49px;
+  min-height: 32px;
+  border: 1px solid rgba(247,247,248,.13);
+  border-radius: 9px;
+  background: rgba(247,247,248,.06);
+  color: #dedee2;
+  font: 550 11px "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  transition: color .18s, background .18s, border-color .18s;
+}
+.fleed-elements-panel .el-option-action:hover:not(:disabled) {
   color: #111114;
+  border-color: #e7e7ea;
+  background: #e7e7ea;
 }
-.app .dock-publish:hover:not(:disabled) { background: #f7f7f8; }
-.app .dock-publish svg { color: #111114; }
-.app .dock-hide { color: rgba(247,247,248,.72); }
-.app .dock-hide:hover { color: #fff; background: rgba(255,255,255,.08); }
-.app .dock-reopen { color: #f7f7f8; }
-.app .dock-reopen:hover { background: rgba(30,30,36,.94); }
+.fleed-elements-panel .el-option-action:disabled { opacity: .35; }
+.fleed-elements-panel .el-empty {
+  padding: 18px 10px;
+  color: #a6a6af;
+  font: 400 12px/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+}
+
+/* The public canvas remains creator-controlled. Only app navigation and focus states inherit the signature. */
 .app .pf-nav::before {
-  background: linear-gradient(to bottom, rgba(9,9,11,.86) 0%, rgba(9,9,11,.58) 62%, transparent 100%);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(to bottom, rgba(9,9,11,.82) 0%, rgba(9,9,11,.52) 62%, transparent 100%);
+  -webkit-backdrop-filter: blur(13px);
+  backdrop-filter: blur(13px);
 }
-.app .pf-mono-badge { border-color: rgba(247,247,248,.22); }
-.app .pf-mono-badge:hover { border-color: #a7abc2; color: #a7abc2; }
-.app .pf-nav-link:focus-visible, .app .pf-mono-badge:focus-visible { outline-color: #a7abc2; }
-@media (prefers-reduced-transparency: reduce) {
-  .app .dock.chrome, .app .dock-reopen.chrome {
-    -webkit-backdrop-filter: none; backdrop-filter: none; background: #111114;
+.app .pf-nav-link:focus-visible { outline: 2px solid #a7abc2; outline-offset: 3px; }
+
+.app .dock :is(button,input):focus-visible,
+.app .dock-reopen:focus-visible,
+.app .cz-panel :is(button,input,textarea,summary):focus-visible {
+  outline: 2px solid #a7abc2;
+  outline-offset: 3px;
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .app .dock .cz-trigger:hover,
+  .app .dock .dock-hide:hover { transform: translateY(-1px); }
+  .fleed-customize-panel .cz-look:hover { transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .app .dock.chrome { gap: 5px; padding: 6px; border-radius: 19px; }
+  .app .dock-toggle button { min-width: 67px; }
+  .app .dock .cz-trigger { padding-inline: 9px; }
+  .app .dock .dock-publish { min-width: 84px; padding-inline: 12px; }
+}
+@media (max-width: 640px) {
+  .app .dock.chrome {
+    bottom: max(.65rem, env(safe-area-inset-bottom));
+    width: max-content;
+    max-width: calc(100vw - 1rem);
+    gap: 4px;
+    padding: 5px;
+    border-radius: 17px;
   }
-  .app .pf-nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .app .dock-mode-group { padding: 2px; border-radius: 13px; }
+  .app .dock-toggle { border-radius: 10px; }
+  .app .dock-toggle button {
+    min-width: 46px;
+    min-height: 38px;
+    gap: 0;
+    padding: 0 7px 3px;
+  }
+  .app .dock .dock-action-label,
+  .app .dock .cz-trigger-label,
+  .app .dock .cz-chevron,
+  .app .dock .el-trigger-text { display: none !important; }
+  .app .dock .cz-trigger,
+  .app .dock .dock-hide {
+    width: 36px;
+    min-width: 36px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 11px;
+  }
+  .app .dock .el-trigger { width: 36px; }
+  .app .dock .dock-tools { gap: 2px; }
+  .app .dock .dock-actions { gap: 3px; padding-left: 0; }
+  .app .dock .dock-publish {
+    width: 40px;
+    min-width: 40px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 11px;
+  }
+  .app .dock .dock-sep { display: none; }
+  .app .dock .dock-morph-mark { bottom: 3px; width: 6px; height: 6px; }
+}
+@media (max-width: 360px) {
+  .app .dock.chrome { gap: 3px; padding: 4px; }
+  .app .dock-toggle button { min-width: 43px; }
+  .app .dock .cz-trigger,
+  .app .dock .dock-hide,
+  .app .dock .el-trigger { width: 34px; min-width: 34px; }
+  .app .dock .dock-publish { width: 38px; min-width: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .dock.chrome { animation: none; }
+  .app .dock *,
+  .app .dock *::before,
+  .app .dock *::after,
+  .fleed-customize-panel *,
+  .fleed-customize-panel *::before,
+  .fleed-customize-panel *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome {
+    background: #111114;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .cz-panel.fleed-customize-panel {
+    background: #19191d;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
