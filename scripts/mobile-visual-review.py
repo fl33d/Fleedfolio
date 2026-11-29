@@ -99,8 +99,8 @@ with sync_playwright() as p:
             assert bounds["x"] >= -2 and bounds["x"] + bounds["width"] <= width + 2, f"Library outside viewport: {bounds}"
             page.screenshot(path=str(OUT / f"shelf-{width}.png"))
             panel.locator("input[type=search]").fill("Freeform")
-            assert page.locator(".el-options>button:visible").count() == 1
-            page.locator(".el-options>button").first.click()
+            assert panel.locator(".el-option-action:visible").count() == 1
+            panel.locator(".el-option-action").first.click()
             assert page.locator("[id^=section-]").count() >= 1, "Freeform section did not get added"
             name = page.get_by_role("textbox", name="Name")
             name.fill("Mobile QA")
@@ -113,12 +113,12 @@ with sync_playwright() as p:
             page.get_by_role("button", name="Add an element").click()
             panel = page.get_by_role("dialog", name="Add to your portfolio")
             panel.locator("input[type=search]").fill("Statement")
-            panel.locator(".el-options > button").first.click()
+            panel.locator(".el-option-action").first.click()
             assert page.locator(".pf-narrative-statement").count() == 1, "Statement element not inserted"
             page.get_by_role("button", name="Add an element").click()
             panel = page.get_by_role("dialog", name="Add to your portfolio")
             panel.locator("input[type=search]").fill("Feature story")
-            panel.locator(".el-options > button").first.click()
+            panel.locator(".el-option-action").first.click()
             assert page.locator(".pf-narrative-feature").count() == 1, "Feature story not inserted"
             page.wait_for_function("JSON.parse(localStorage.getItem('blank:draft')).extras.length >= 3",timeout=12000)
             page.screenshot(path=str(OUT / f"narrative-elements-{width}.png"))
