@@ -76,3 +76,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Operations / deployment](docs/OPERATI
 ## Project principles
 
 This repository contains the **portfolio builder**, not the separate Fleed Study application. Keep the editing experience focused, preserve existing data and do not add new infrastructure or paid services without a clear reason.
+
+## Design direction
+
+See [the Hamood signature review](docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md) for the three design drafts, selected editor direction, and preservation/QA guardrails. The creator's portfolio canvas and existing publishing data remain separate from app chrome.
