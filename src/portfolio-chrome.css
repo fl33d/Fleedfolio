@@ -615,3 +615,10 @@
   color: #fff !important;
   opacity: 1 !important;
 }
+
+
+/* Restore the editor tools immediately when Show tools is pressed. */
+.app .dock-reopen.chrome {
+  transition: none !important;
+  animation: none !important;
+}
