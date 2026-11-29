@@ -6,9 +6,7 @@
 
 fleedfolio is an open-source portfolio editor built with React, TanStack Start and Cloudflare Workers. The editing controls live alongside the finished layout: no separate form builder or complicated setup.
 
-**Website:** [fleed.online](https://fleed.online/) · **Code:** [github.com/fl33d/fleedfolio](https://github.com/fl33d/fleedfolio)
-
-> **Domain note:** The site's custom-domain routing is being checked after a migration away from Netlify. If the link shows a Netlify 404, the GitHub project is still available here; the Cloudflare Worker and domain need to be connected correctly.
+**Website:** [folio.fleed.app](https://folio.fleed.app/) · **Code:** [github.com/fl33d/fleedfolio](https://github.com/fl33d/fleedfolio)
 
 ## What works
 
