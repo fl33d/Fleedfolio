@@ -207,32 +207,43 @@ function Editor() {
         </div>
       )}
 
-      {/* Floating dock */}
-      {!dockHidden ? <div className="dock chrome">
-        <div className="dock-toggle" role="group" aria-label="Editor mode">
-          <span className={cn('dock-toggle-pill', !editing && 'is-right')} />
-          <button type="button" aria-label="Edit portfolio" title="Edit" aria-pressed={editing && !cvOpen} onClick={() => switchMode(true)}>
-            <PenLine className="size-4" aria-hidden="true" /><span className="dock-action-label">Edit</span>
-          </button>
-          <button type="button" aria-label="Preview portfolio" title="Preview" aria-pressed={!editing && !cvOpen} onClick={() => switchMode(false)}>
-            <Eye className="size-4" aria-hidden="true" /><span className="dock-action-label">Preview</span>
-          </button>
+      {/* One shared glass dock: mode, creation tools, then the primary publish action. */}
+      {!dockHidden ? <div className="dock chrome" data-mode={editing && !cvOpen ? 'edit' : 'preview'} data-cv-open={cvOpen ? 'true' : 'false'}>
+        <div className="dock-mode-group">
+          <div className="dock-toggle" role="group" aria-label="Editor mode">
+            <span className={cn('dock-toggle-pill', (!editing || cvOpen) && 'is-right')} />
+            <span className={cn('dock-morph-mark', (!editing || cvOpen) && 'is-preview')} aria-hidden="true" />
+            <button type="button" aria-label="Edit portfolio" title="Edit" aria-pressed={editing && !cvOpen} onClick={() => switchMode(true)}>
+              <PenLine className="size-4" aria-hidden="true" /><span className="dock-action-label">Edit</span>
+            </button>
+            <button type="button" aria-label="Preview portfolio" title="Preview" aria-pressed={!editing && !cvOpen} onClick={() => switchMode(false)}>
+              <Eye className="size-4" aria-hidden="true" /><span className="dock-action-label">Preview</span>
+            </button>
+          </div>
         </div>
 
-        {!cvOpen && editing && <Elements data={data} onChange={setData} />}
-        {!cvOpen && (
-          <Customize data={data} onChange={setData} onImport={importDraft} customSlug={customSlug} onSlugChange={setCustomSlug}
-            onPreviewCv={() => setCvOpen(true)} onHelp={() => setTourOpen(true)} onResetDraft={reset} />
-        )}
+        <span className="dock-sep" aria-hidden="true" />
 
-        <button type="button" className="dock-hide" aria-label="Hide editor dock" title="Hide dock" onClick={() => setDockHidden(true)}>
-          <PanelBottomClose className="size-4" aria-hidden="true" />
-        </button>
-        <button className="dock-publish" aria-label={publishing ? 'Publishing portfolio' : published ? 'Update portfolio' : 'Publish portfolio'} title={published ? 'Update portfolio' : 'Publish portfolio'} onClick={() => { void publish() }} disabled={publishing}>
-          <Send className={cn('size-4', publishing && 'animate-pulse')} aria-hidden="true" />
-          <span className="dock-action-label">{publishing ? 'Publishing…' : published ? 'Update' : 'Publish'}</span>
-        </button>
+        <div className="dock-tools">
+          {!cvOpen && editing && <Elements data={data} onChange={setData} />}
+          {!cvOpen && (
+            <Customize data={data} onChange={setData} onImport={importDraft} customSlug={customSlug} onSlugChange={setCustomSlug}
+              onPreviewCv={() => setCvOpen(true)} onHelp={() => setTourOpen(true)} onResetDraft={reset} />
+          )}
+        </div>
+
+        <div className="dock-actions">
+          <button type="button" className="dock-hide" aria-label="Hide editor dock" title="Hide dock" onClick={() => setDockHidden(true)}>
+            <PanelBottomClose className="size-4" aria-hidden="true" />
+          </button>
+          <span className="dock-sep" aria-hidden="true" />
+          <button className="dock-publish" aria-label={publishing ? 'Publishing portfolio' : published ? 'Update portfolio' : 'Publish portfolio'} title={published ? 'Update portfolio' : 'Publish portfolio'} onClick={() => { void publish() }} disabled={publishing}>
+            <Send className="size-4" aria-hidden="true" />
+            <span className="dock-action-label">{publishing ? 'Publishing…' : published ? 'Update' : 'Publish'}</span>
+          </button>
+        </div>
       </div> : <button type="button" className="dock-reopen chrome" aria-label="Show editor dock" title="Show dock" onClick={() => setDockHidden(false)}>
+        <span className="dock-reopen-mark" aria-hidden="true" />
         <PanelBottomOpen className="size-4" aria-hidden="true" />
         <span>Show tools</span>
       </button>}
