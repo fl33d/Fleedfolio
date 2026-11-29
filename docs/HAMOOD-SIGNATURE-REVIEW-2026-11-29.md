@@ -44,3 +44,42 @@ Check the blank guest state and populated portfolio, very long project descripti
 ## Change boundary
 
 The companion stylesheet is loaded after existing portfolio styles so it can refine the app shell without deleting the established component system. This branch does not change Worker/D1 settings or deploy to production.
+
+## Iteration cycle 2 — research-informed direction
+
+**New draft: Draft D — The living document studio.** This replaces the earlier "Editorial desk" as the preferred candidate for further implementation. It is a more specific, more authored design—not a change to the data model or editor workflow.
+
+### Why the first draft was not enough
+
+The first signature CSS changed only a small part of the dock and the top navigation. It did not fully resolve the relationship between Edit/Preview, Add, Customise, Hide and Publish, and it did not meaningfully refine the two contextual sheets. It was a colour pass, not a finished editor design.
+
+### Draft D anatomy
+
+- **Canvas first:** portfolio remains full-width and immersive. No permanent sidebar that squeezes the published page. The creator sees what they're making.
+- **Dock as one instrument:** one floating capsule with a mode group (Edit / Preview), tool group (Add / Customise) and action group (Hide / Publish). The publish button is the only high-emphasis action. Hide is deliberately quieter.
+- **Star-state language:** one small four-point star marker sits in the mode group. It morphs into related rounded geometric states as Preview, Add or Customise becomes active. It never duplicates itself, pulses constantly, or becomes a glitter field. It is an active-state indicator, not a logo. Hamood's pointer-following cursor remains exclusive to hamood.uk.
+- **Add shelf:** keep the existing searchable Elements library. Improve the visual grouping and clarity of each choice; no duplicate element catalogue or new block schema.
+- **Customise:** retain the existing Feel / Fine tune split. Feel gives a visual, swipeable choice of expressions and palette previews. Fine tune remains the home for detailed typography, spacing, sections, atmosphere, import/export, CV, walkthrough, custom address and reset. Keep utility actions accessible but not in the first visual row.
+- **Publish:** use a single clear Publish / Update action, real loading/disabled feedback, then the existing share dialog. Do not add another save system or false published state.
+- **Motion:** the dock, star marker and sheets share one spring/easing family. The canvas does not zoom or slide away unnecessarily. Reduce motion and reduced transparency are respected.
+- **Responsive fit:** at 1440px the dock reads as a single intentional control surface; at 768px it remains centred with sensible grouping; at 390/320px labels collapse while tap targets remain usable and sheets stay inside the visible viewport/safe area.
+
+### Critique of Draft D
+
+| Test | Draft D assessment | Required correction |
+|---|---|---|
+| Canvas priority | Strong | Do not introduce a permanent editor rail |
+| Dock hierarchy | Stronger than the first pass | Verify exact width and spacing at 320/390px |
+| Star motif | Signature-bearing | One marker only; avoid decorative duplication |
+| Add vs Customise | Clear separate jobs | Make sheets visually related but recognisably different |
+| Craft influence | Contextual block shelf and readable canvas | Don't copy Craft's two-sidebar desktop layout |
+| Apple influence | Hideable tools, clear primary action, keyboard/touch | Never make essential commands hover-only |
+| Google influence | Morphing geometry provides expressive state feedback | Motion must not carry meaning by itself |
+| Framer influence | Real canvas and responsive preview | No unsupported layer-tree/canvas features |
+| Release risk | Low when CSS/markup-only | Run the actual browser workflow and preserve storage/URLs |
+
+### Evidence still required before release
+
+Run the existing Playwright review at 320, 390, 768 and 1440px, then inspect its screenshots—not only the green CI state. Specifically inspect the dock, both sheets, the publish/share dialog (using a mocked success state, never a real publish), a long portfolio, CV mode, and reduced motion. The current browser test only exercises a subset of the UI; extend it to verify star marker states and dock positioning without weakening existing assertions.
+
+Reference synthesis: [Craft](https://www.craft.do/), [Apple HIG design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [Apple macOS guidance](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), [Material 3 Expressive research](https://design.google/library/expressive-material-design-google-research), [Raycast Settings](https://manual.raycast.com/settings), [Framer interface](https://www.framer.com/academy/lessons/framer-interface), and [Mohammed Natsha's portfolio](https://natsha.me/).
