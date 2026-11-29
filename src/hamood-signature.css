@@ -155,7 +155,7 @@
   clip-path: polygon(50% 0%, 70% 30%, 100% 50%, 70% 70%, 50% 100%, 30% 70%, 0% 50%, 30% 30%);
   background: #d5d6e2;
 }
-.app .dock:has(.cz-trigger[aria-expanded=true]) .dock-morph-mark {
+.app .dock:has(.cz-trigger:not(.el-trigger)[aria-expanded=true]) .dock-morph-mark {
   transform: rotate(45deg) scale(.86);
   clip-path: polygon(50% 6%, 82% 18%, 94% 50%, 82% 82%, 50% 94%, 18% 82%, 6% 50%, 18% 18%);
   background: #c6c8d8;
@@ -322,11 +322,11 @@
   border-radius: 22px;
   background:
     linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%),
-    rgba(17,17,20,.82);
+    rgba(17,17,20,.87);
   box-shadow:
     inset 0 1px rgba(255,255,255,.09),
     0 28px 82px rgba(0,0,0,.44);
-  -webkit-backdrop-filter: blur(38px) saturate(1.38) contrast(1.035);
+  -webkit-backdrop-filter: blur(42px) saturate(1.35) contrast(1.045);
   backdrop-filter: blur(38px) saturate(1.38) contrast(1.035);
   font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
@@ -705,4 +705,13 @@
   [data-slot='dialog-content'].fleed-frosted-dialog {
     background: #19191d;
   }
+}
+
+/* Keep the element shelf distinct from the customise inspector. */
+.cz-panel.fleed-elements-panel {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), transparent 48%),
+    rgba(17,17,20,.88);
+  -webkit-backdrop-filter: blur(42px) saturate(1.34) contrast(1.04);
+  backdrop-filter: blur(42px) saturate(1.34) contrast(1.04);
 }
