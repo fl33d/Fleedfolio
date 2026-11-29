@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Search, X } from 'lucide-react'
+import { Plus, Search, X } from 'lucide-react'
 
 import {
   emptyCustomSection,
@@ -139,12 +139,12 @@ export function Elements({ data, onChange }: {
         if (next && window.matchMedia('(min-width: 641px)').matches)
           window.setTimeout(() => searchRef.current?.focus(), 50)
       }}>
-      <span className="el-trigger-text">Add</span>
+      <Plus className="size-4 el-trigger-icon" aria-hidden="true"/><span className="el-trigger-text">Add</span>
     </button>
 
     {open && overlayHost && createPortal(
       <div ref={panelRef} role="dialog" aria-label="Add to your portfolio"
-        className="cz-panel fleed-customize-panel"
+        className="cz-panel fleed-customize-panel fleed-elements-panel"
         style={{ left: placement.left, bottom: placement.bottom, width: placement.width, maxHeight: placement.maxHeight, ['--accent-c' as string]: data.accent }}>
         <div className="el-compact-heading">
           <span>Elements</span>
