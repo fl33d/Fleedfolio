@@ -41,13 +41,13 @@
   border-radius: 21px;
   background:
     linear-gradient(145deg, rgba(255,255,255,.075), transparent 43%),
-    rgba(17,17,20,.84);
+    rgba(17,17,20,.75);
   box-shadow:
-    inset 0 1px rgba(255,255,255,.10),
+    inset 0 1px rgba(255,255,255,.12),
     0 22px 62px rgba(0,0,0,.34),
     0 3px 12px rgba(0,0,0,.16);
-  -webkit-backdrop-filter: blur(30px) saturate(1.35);
-  backdrop-filter: blur(30px) saturate(1.35);
+  -webkit-backdrop-filter: blur(34px) saturate(1.38) contrast(1.04);
+  backdrop-filter: blur(34px) saturate(1.38) contrast(1.04);
   isolation: isolate;
   animation: hf-dock-arrive .42s var(--hf-spring) .15s both;
 }
@@ -290,20 +290,44 @@
 }
 .app .dock-reopen:focus-visible { outline: 2px solid #a7abc2; outline-offset: 3px; }
 
+/* Apple-inspired regular dark material: enough background diffusion to feel
+   layered, enough tint to keep dense controls readable on any portfolio look. */
+[data-slot='dialog-overlay'].fleed-frosted-overlay {
+  background: rgba(5,6,9,.32);
+  -webkit-backdrop-filter: blur(5px) saturate(.88);
+  backdrop-filter: blur(5px) saturate(.88);
+}
+[data-slot='dialog-content'].fleed-frosted-dialog {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.09), transparent 48%),
+    rgba(17,17,20,.79);
+  border: 1px solid rgba(247,247,248,.18);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.12),
+    0 30px 90px rgba(0,0,0,.40);
+  -webkit-backdrop-filter: blur(38px) saturate(1.34);
+  backdrop-filter: blur(38px) saturate(1.34);
+}
+[data-slot='dialog-content'].fleed-frosted-dialog :is(input,button,a):focus-visible {
+  outline: 2px solid #c5c7d8;
+  outline-offset: 3px;
+}
+
 /* ── The two shelves: a shared glass material, different content jobs ── */
 #fleed-overlay-root { position: relative; z-index: 120; }
 .cz-panel.fleed-customize-panel {
   color: #f2f2f5;
+  isolation: isolate;
   border: 1px solid rgba(247,247,248,.17);
   border-radius: 22px;
   background:
     linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%),
-    rgba(17,17,20,.91);
+    rgba(17,17,20,.82);
   box-shadow:
     inset 0 1px rgba(255,255,255,.09),
     0 28px 82px rgba(0,0,0,.44);
-  -webkit-backdrop-filter: blur(34px) saturate(1.32);
-  backdrop-filter: blur(34px) saturate(1.32);
+  -webkit-backdrop-filter: blur(38px) saturate(1.38) contrast(1.035);
+  backdrop-filter: blur(38px) saturate(1.38) contrast(1.035);
   font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
@@ -669,5 +693,16 @@
     background: #19191d;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+
+/* Glass must fail safely when blur is unsupported or accessibility asks for less. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome,
+  .cz-panel.fleed-customize-panel,
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    background: #19191d;
   }
 }
