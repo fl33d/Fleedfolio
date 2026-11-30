@@ -68,6 +68,52 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT / f"home-{width}.png"))
         print(f"PASS initial viewport {width} — no page errors yet, no horizontal overflow")
 
+        # Hide and restore the dock as a fluid, persistent glass surface.
+        page.get_by_role("button", name="Hide editor dock").click()
+        page.locator(".dock").wait_for(state="hidden", timeout=2500)
+        reopen = page.get_by_role("button", name="Show editor dock")
+        reopen.wait_for(state="visible", timeout=2500)
+        reopen_metrics = reopen.evaluate("""el => {
+          const s=getComputedStyle(el), r=el.getBoundingClientRect();
+          const blur=s.backdropFilter && s.backdropFilter !== 'none' ? s.backdropFilter :
+                      (s.webkitBackdropFilter && s.webkitBackdropFilter !== 'none' ? s.webkitBackdropFilter : 'none');
+          return {blur, radius:s.borderRadius, border:s.borderColor, bg:s.backgroundColor,
+                  centered:Math.abs((r.left+r.width/2)-innerWidth/2)<2,
+                  blurSupported:CSS.supports('backdrop-filter','blur(1px)') || CSS.supports('-webkit-backdrop-filter','blur(1px)'),
+                  reducedTransparency:matchMedia('(prefers-reduced-transparency: reduce)').matches};
+        }""")
+        if reopen_metrics["reducedTransparency"]:
+            assert reopen_metrics["blur"] == "none", f"Reduced-transparency preference was ignored: {reopen_metrics}"
+            assert reopen_metrics["bg"] == "rgb(17, 17, 20)", f"Reduced-transparency fallback is not opaque: {reopen_metrics}"
+        elif reopen_metrics["blurSupported"]:
+            assert "blur(" in reopen_metrics["blur"], f"Show tools has no frosted material: {reopen_metrics}"
+        else:
+            assert reopen_metrics["blur"] == "none", f"Unsupported browser reported an unexpected blur value: {reopen_metrics}"
+            assert reopen_metrics["bg"] == "rgb(25, 25, 29)", f"Unsupported-browser fallback is not opaque: {reopen_metrics}"
+        assert reopen_metrics["radius"] == "21px", f"Show tools does not share dock geometry: {reopen_metrics}"
+        assert reopen_metrics["centered"], f"Show tools is not centred like the dock: {reopen_metrics}"
+        assert page.locator(".dock-reopen-mark").count() == 0, "Detached decorative mark has returned"
+        page.screenshot(path=str(OUT / f"dock-hidden-{width}.png"))
+        reopen.click()
+        page.locator(".dock").wait_for(state="visible", timeout=2500)
+        page.wait_for_timeout(380)
+        assert page.locator(".dock-reopen.is-visible").count() == 0, "Show tools remained visible after reopening"
+        assert page.get_by_role("button", name="Hide editor dock").count() == 1
+        print(f"PASS fluid dock hide/restore and matching glass control at {width}")
+
+        # Verify the publish-success label uses interface typography, not mono metadata.
+        share_type = page.evaluate("""() => {
+          const node=document.createElement('div');
+          node.className='share-kicker';
+          document.body.append(node);
+          const s=getComputedStyle(node);
+          const result={family:s.fontFamily,size:s.fontSize,weight:s.fontWeight,tracking:s.letterSpacing,transform:s.textTransform};
+          node.remove();
+          return result;
+        }""")
+        assert "Instrument Sans" in share_type["family"], f"Publish success label font changed unexpectedly: {share_type}"
+        assert share_type["transform"] == "none", f"Publish success label is still shouty metadata: {share_type}"
+
         # The overlay MUST be outside the blurred dock, inside the app layer.
         # Test the actual DOM/backdrop roots, not just CSS property presence.
         page.get_by_role("button", name="Customise your portfolio").click()

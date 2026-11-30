@@ -801,3 +801,194 @@ body { -webkit-tap-highlight-color: transparent; }
   transform: scale(.985);
   transition-duration: .08s;
 }
+
+
+/* 2026 glass refinement — use Hamood's atmospheric blur on transient chrome,
+   while keeping the portfolio canvas itself sharp and readable. */
+.app .dock.chrome {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.105), transparent 43%),
+    linear-gradient(120deg, rgba(167,171,194,.035), transparent 58%),
+    rgba(17,17,20,.70);
+  border-color: rgba(247,247,248,.19);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.15),
+    inset 0 -1px rgba(0,0,0,.12),
+    0 24px 70px rgba(0,0,0,.38),
+    0 4px 16px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(48px) saturate(1.48) contrast(1.06);
+  backdrop-filter: blur(48px) saturate(1.48) contrast(1.06);
+  transition:
+    opacity .24s var(--hf-ease),
+    translate .34s var(--hf-spring),
+    scale .34s var(--hf-spring),
+    visibility 0s linear .24s;
+}
+.app .dock.chrome.dock-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: -50% 18px;
+  scale: .965;
+  animation: none;
+  transition:
+    opacity .2s var(--hf-ease),
+    translate .3s var(--hf-spring),
+    scale .3s var(--hf-spring),
+    visibility 0s linear .3s;
+}
+.app .dock-reopen.chrome {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: inline-flex;
+  min-height: 50px;
+  max-width: calc(100vw - 1rem);
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid rgba(247,247,248,.19);
+  border-radius: 21px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.105), transparent 43%),
+    linear-gradient(120deg, rgba(167,171,194,.035), transparent 58%),
+    rgba(17,17,20,.70);
+  color: #f1f1f4;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.15),
+    inset 0 -1px rgba(0,0,0,.12),
+    0 24px 70px rgba(0,0,0,.38),
+    0 4px 16px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(48px) saturate(1.48) contrast(1.06);
+  backdrop-filter: blur(48px) saturate(1.48) contrast(1.06);
+  font: 550 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: -50% 9px;
+  scale: .97;
+  transition:
+    opacity .22s var(--hf-ease),
+    translate .3s var(--hf-spring),
+    scale .3s var(--hf-spring),
+    visibility 0s linear .3s,
+    border-color .2s ease,
+    color .2s ease;
+}
+.app .dock-reopen.chrome.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: -50% 0;
+  scale: 1;
+  transition:
+    opacity .22s var(--hf-ease),
+    translate .3s var(--hf-spring),
+    scale .3s var(--hf-spring),
+    visibility 0s,
+    border-color .2s ease,
+    color .2s ease;
+}
+.app .dock-reopen.chrome:hover {
+  border-color: rgba(247,247,248,.27);
+  color: #fff;
+}
+.app .dock-reopen.chrome:active { scale: .985; }
+.app .dock-reopen.chrome svg { width: 16px; height: 16px; stroke-width: 1.8; }
+.app .dock-reopen.chrome:focus-visible {
+  outline: 2px solid #a7abc2;
+  outline-offset: 3px;
+}
+
+/* A success label should read like interface copy, not terminal metadata. */
+.share-kicker {
+  color: #c5d0bb;
+  font: 550 12px/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+.share-kicker svg { width: 14px; height: 14px; stroke-width: 2; }
+
+/* Stronger but selective glass on floating sheets and dialogs. */
+[data-slot='dialog-overlay'].fleed-frosted-overlay {
+  background: rgba(5,6,9,.26);
+  -webkit-backdrop-filter: blur(12px) saturate(1.02);
+  backdrop-filter: blur(12px) saturate(1.02);
+}
+[data-slot='dialog-content'].fleed-frosted-dialog {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.105), transparent 48%),
+    rgba(17,17,20,.73);
+  border-color: rgba(247,247,248,.20);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.14),
+    0 34px 100px rgba(0,0,0,.46);
+  -webkit-backdrop-filter: blur(50px) saturate(1.42) contrast(1.045);
+  backdrop-filter: blur(50px) saturate(1.42) contrast(1.045);
+}
+.cz-panel.fleed-customize-panel {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.095), transparent 42%),
+    rgba(17,17,20,.80);
+  -webkit-backdrop-filter: blur(52px) saturate(1.48) contrast(1.05);
+  backdrop-filter: blur(52px) saturate(1.48) contrast(1.05);
+}
+.cz-panel.fleed-customize-panel:has(.el-compact-heading) {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.095), transparent 42%),
+    rgba(17,17,20,.80);
+}
+
+/* Keyboard users never land on the hidden control group. */
+@media (prefers-reduced-motion: reduce) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome {
+    transition: none !important;
+  }
+  .app .dock.chrome.dock-hidden,
+  .app .dock-reopen.chrome:not(.is-visible) {
+    transition: none !important;
+  }
+}
+
+
+/* Re-apply the accessibility fallback after the enhanced glass definitions.
+   This must come last so the stronger glass recipe never defeats the user's
+   reduced-transparency preference. */
+@media (prefers-reduced-transparency: reduce) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome,
+  .cz-panel.fleed-customize-panel,
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    background: #111114 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+
+/* Keep a deliberate solid surface on engines that cannot render backdrop blur. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome,
+  .cz-panel.fleed-customize-panel,
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    background: #19191d !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+/* Accessibility preference takes precedence over the unsupported-engine fallback. */
+@media (prefers-reduced-transparency: reduce) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome,
+  .cz-panel.fleed-customize-panel,
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    background: #111114 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

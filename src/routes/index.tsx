@@ -207,8 +207,14 @@ function Editor() {
         </div>
       )}
 
-      {/* One shared glass dock: mode, creation tools, then the primary publish action. */}
-      {!dockHidden ? <div className="dock chrome" data-mode={editing && !cvOpen ? 'edit' : 'preview'} data-cv-open={cvOpen ? 'true' : 'false'}>
+      {/* One persistent dock surface: hide/show is a reversible glass transition. */}
+      <div
+        className={cn('dock chrome', dockHidden && 'dock-hidden')}
+        data-mode={editing && !cvOpen ? 'edit' : 'preview'}
+        data-cv-open={cvOpen ? 'true' : 'false'}
+        aria-hidden={dockHidden}
+        inert={dockHidden}
+      >
         <div className="dock-mode-group">
           <div className="dock-toggle" role="group" aria-label="Editor mode">
             <span className={cn('dock-toggle-pill', (!editing || cvOpen) && 'is-right')} />
@@ -241,11 +247,19 @@ function Editor() {
             <span className="dock-action-label">{publishing ? 'Publishing…' : published ? 'Update' : 'Publish'}</span>
           </button>
         </div>
-      </div> : <button type="button" className="dock-reopen chrome" aria-label="Show editor dock" title="Show dock" onClick={() => setDockHidden(false)}>
-        <span className="dock-reopen-mark" aria-hidden="true" />
+      </div>
+      <button
+        type="button"
+        className={cn('dock-reopen chrome', dockHidden && 'is-visible')}
+        aria-label="Show editor dock"
+        title="Show dock"
+        aria-hidden={!dockHidden}
+        tabIndex={dockHidden ? 0 : -1}
+        onClick={() => setDockHidden(false)}
+      >
         <PanelBottomOpen className="size-4" aria-hidden="true" />
         <span>Show tools</span>
-      </button>}
+      </button>
 
       {/* Separate layer: floating sheets do not inherit the dock backdrop root. */}
       <div id="fleed-overlay-root" />
