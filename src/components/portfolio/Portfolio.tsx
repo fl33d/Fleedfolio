@@ -119,7 +119,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
               <Field
                 value={data.role}
                 onChange={(v) => set('role', v)}
-                placeholder="Designer, developer, artist…"
+                placeholder="e.g. Full-stack developer"
                 label="Role"
                 maxLength={120}
               />
@@ -133,7 +133,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
               <Field
                 value={data.tagline}
                 onChange={(v) => set('tagline', v)}
-                placeholder="What you make, and what matters to you."
+                placeholder="A clear introduction to the work you do."
                 label="Tagline"
                 maxLength={280}
                 multiline
@@ -212,7 +212,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
               <Field
                 value={data.about}
                 onChange={(v) => set('about', v)}
-                placeholder="A little about your background, interests and work."
+                placeholder="Give useful context about your work and experience."
                 label="About"
                 maxLength={3000}
                 multiline
@@ -281,7 +281,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
                           <Field
                             value={p.description}
                             onChange={(v) => updateItem('projects', p.id, { description: v })}
-                            placeholder="Briefly describe the project and what you did."
+                            placeholder="What did you build, what did it solve, and what was your part?"
                             maxLength={800}
                             multiline
                           />
