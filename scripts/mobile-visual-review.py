@@ -75,16 +75,17 @@ with sync_playwright() as p:
         reopen.wait_for(state="visible", timeout=2500)
         reopen_metrics = reopen.evaluate("""el => {
           const s=getComputedStyle(el), r=el.getBoundingClientRect();
-          return {blur:s.backdropFilter || s.webkitBackdropFilter, radius:s.borderRadius,
-                  border:s.borderColor, bg:s.backgroundColor, x:r.x, y:r.y,
-                  centered:Math.abs((r.left+r.width/2)-innerWidth/2)<2};
+          const blur=s.backdropFilter !== 'none' ? s.backdropFilter : s.webkitBackdropFilter;
+          return {blur, radius:s.borderRadius, border:s.borderColor, bg:s.backgroundColor,
+                  centered:Math.abs((r.left+r.width/2)-innerWidth/2)<2,
+                  reducedTransparency:matchMedia('(prefers-reduced-transparency: reduce)').matches};
         }""")
         if reopen_metrics["reducedTransparency"]:
             assert reopen_metrics["blur"] == "none", f"Reduced-transparency preference was ignored: {reopen_metrics}"
             assert reopen_metrics["bg"] == "rgb(17, 17, 20)", f"Reduced-transparency fallback is not opaque: {reopen_metrics}"
         else:
             assert "blur(" in reopen_metrics["blur"], f"Show tools has no frosted material: {reopen_metrics}"
-        assert reopen_metrics["radius"] == "21px", f"Show tools does not share dock geometry: {reopen_metrics}
+        assert reopen_metrics["radius"] == "21px", f"Show tools does not share dock geometry: {reopen_metrics}"
         assert reopen_metrics["centered"], f"Show tools is not centred like the dock: {reopen_metrics}"
         assert page.locator(".dock-reopen-mark").count() == 0, "Detached decorative mark has returned"
         page.screenshot(path=str(OUT / f"dock-hidden-{width}.png"))
