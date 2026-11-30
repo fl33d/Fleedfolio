@@ -84,6 +84,9 @@ with sync_playwright() as p:
             panelBlur:s.backdropFilter || s.webkitBackdropFilter,
             dockBlur:ds.backdropFilter || ds.webkitBackdropFilter,
             background:s.backgroundColor,
+            panelRadius:s.borderRadius,
+            panelBorder:s.borderColor,
+            panelShadow:s.boxShadow,
             left:r.left,right:r.right,top:r.top,bottom:r.bottom,
             dockTop:d.top
           };
@@ -115,10 +118,13 @@ with sync_playwright() as p:
             assert bounds["x"] >= -2 and bounds["x"] + bounds["width"] <= width + 2, f"Library outside viewport: {bounds}"
             # Capture after the same sheet entrance animation has settled.
             panel.evaluate("async el => { await Promise.all(el.getAnimations().map(a => a.finished)); }")
-            add_surface = panel.evaluate("el => { const s=getComputedStyle(el); return {background:s.backgroundColor,blur:s.backdropFilter || s.webkitBackdropFilter,opacity:s.opacity}; }")
+            add_surface = panel.evaluate("el => { const s=getComputedStyle(el); return {background:s.backgroundColor,blur:s.backdropFilter || s.webkitBackdropFilter,opacity:s.opacity,radius:s.borderRadius,border:s.borderColor,shadow:s.boxShadow}; }")
             assert add_surface["opacity"] == "1", f"Add sheet screenshot captured before entrance completed: {add_surface}"
             assert add_surface["background"] == sheet["background"], f"Add and Customise backgrounds differ: Add={add_surface}; Customise={sheet}"
             assert add_surface["blur"] == sheet["panelBlur"], f"Add and Customise backdrop blur differs: Add={add_surface}; Customise={sheet}"
+            assert add_surface["radius"] == sheet["panelRadius"], f"Add and Customise corner radii differ: Add={add_surface}; Customise={sheet}"
+            assert add_surface["border"] == sheet["panelBorder"], f"Add and Customise borders differ: Add={add_surface}; Customise={sheet}"
+            assert add_surface["shadow"] == sheet["panelShadow"], f"Add and Customise shadows differ: Add={add_surface}; Customise={sheet}"
             page.screenshot(path=str(OUT / f"shelf-{width}.png"))
             panel.locator("input[type=search]").fill("Freeform")
             assert panel.locator(".el-option-action:visible").count() == 1
