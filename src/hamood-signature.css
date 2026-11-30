@@ -736,3 +736,68 @@
     height: 9px;
   }
 }
+
+
+/* Add and Customise are sibling controls: one shared visual recipe, independent sizing. */
+.app .dock .dock-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(247,247,248,.10);
+  border-radius: 13px;
+  background: rgba(247,247,248,.035);
+  color: rgba(247,247,248,.78);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+  font: 550 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition:
+    color .2s ease,
+    border-color .2s ease,
+    background .2s ease,
+    box-shadow .2s ease,
+    transform .28s var(--hf-spring);
+}
+.app .dock .dock-control:hover,
+.app .dock .dock-control[aria-expanded=true],
+.app .dock .dock-control.is-open {
+  color: #fff;
+  border-color: rgba(247,247,248,.17);
+  background: rgba(247,247,248,.085);
+  box-shadow: inset 0 1px rgba(255,255,255,.055), 0 3px 10px rgba(0,0,0,.12);
+}
+.app .dock .dock-control:active { transform: scale(.975); }
+.app .dock .dock-control:focus-visible {
+  outline: 2px solid #a7abc2;
+  outline-offset: 3px;
+}
+.app .dock .dock-control > svg:first-child {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  stroke-width: 1.8;
+}
+/* Preserve the Add control's compact footprint; the shared recipe changes only its skin. */
+.app .dock .el-trigger {
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  width: auto;
+  padding: 0 11px;
+}
+@media (max-width: 640px) {
+  .app .dock .el-trigger {
+    width: 36px;
+    min-width: 36px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+}
+@media (max-width: 360px) {
+  .app .dock .el-trigger {
+    width: 34px;
+    min-width: 34px;
+  }
+}
