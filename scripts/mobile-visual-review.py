@@ -75,16 +75,21 @@ with sync_playwright() as p:
         reopen.wait_for(state="visible", timeout=2500)
         reopen_metrics = reopen.evaluate("""el => {
           const s=getComputedStyle(el), r=el.getBoundingClientRect();
-          const blur=s.backdropFilter !== 'none' ? s.backdropFilter : s.webkitBackdropFilter;
+          const blur=s.backdropFilter && s.backdropFilter !== 'none' ? s.backdropFilter :
+                      (s.webkitBackdropFilter && s.webkitBackdropFilter !== 'none' ? s.webkitBackdropFilter : 'none');
           return {blur, radius:s.borderRadius, border:s.borderColor, bg:s.backgroundColor,
                   centered:Math.abs((r.left+r.width/2)-innerWidth/2)<2,
+                  blurSupported:CSS.supports('backdrop-filter','blur(1px)') || CSS.supports('-webkit-backdrop-filter','blur(1px)'),
                   reducedTransparency:matchMedia('(prefers-reduced-transparency: reduce)').matches};
         }""")
         if reopen_metrics["reducedTransparency"]:
             assert reopen_metrics["blur"] == "none", f"Reduced-transparency preference was ignored: {reopen_metrics}"
             assert reopen_metrics["bg"] == "rgb(17, 17, 20)", f"Reduced-transparency fallback is not opaque: {reopen_metrics}"
-        else:
+        elif reopen_metrics["blurSupported"]:
             assert "blur(" in reopen_metrics["blur"], f"Show tools has no frosted material: {reopen_metrics}"
+        else:
+            assert reopen_metrics["blur"] == "none", f"Unsupported browser reported an unexpected blur value: {reopen_metrics}"
+            assert reopen_metrics["bg"] == "rgb(25, 25, 29)", f"Unsupported-browser fallback is not opaque: {reopen_metrics}"
         assert reopen_metrics["radius"] == "21px", f"Show tools does not share dock geometry: {reopen_metrics}"
         assert reopen_metrics["centered"], f"Show tools is not centred like the dock: {reopen_metrics}"
         assert page.locator(".dock-reopen-mark").count() == 0, "Detached decorative mark has returned"
