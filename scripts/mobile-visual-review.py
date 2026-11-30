@@ -106,7 +106,6 @@ with sync_playwright() as p:
             panel = page.get_by_role("dialog", name="Add to your portfolio")
             try:
                 panel.wait_for(state="visible", timeout=7500)
-                await_animation = True
             except Exception:
                 page.screenshot(path=str(OUT / f"shelf-open-failure-{width}.png"))
                 expanded = page.get_by_role("button", name="Add an element").get_attribute("aria-expanded")
@@ -118,8 +117,8 @@ with sync_playwright() as p:
             panel.evaluate("async el => { await Promise.all(el.getAnimations().map(a => a.finished)); }")
             add_surface = panel.evaluate("el => { const s=getComputedStyle(el); return {background:s.backgroundColor,blur:s.backdropFilter || s.webkitBackdropFilter,opacity:s.opacity}; }")
             assert add_surface["opacity"] == "1", f"Add sheet screenshot captured before entrance completed: {add_surface}"
-            assert add_surface["background"] == "rgba(17, 17, 20, 0.87)", f"Add sheet lost the Customise material: {add_surface}"
-            assert "blur(" in add_surface["blur"], f"Add sheet has no Apple-style backdrop blur: {add_surface}"
+            assert add_surface["background"] == sheet["background"], f"Add and Customise backgrounds differ: Add={add_surface}; Customise={sheet}"
+            assert add_surface["blur"] == sheet["panelBlur"], f"Add and Customise backdrop blur differs: Add={add_surface}; Customise={sheet}"
             page.screenshot(path=str(OUT / f"shelf-{width}.png"))
             panel.locator("input[type=search]").fill("Freeform")
             assert panel.locator(".el-option-action:visible").count() == 1
