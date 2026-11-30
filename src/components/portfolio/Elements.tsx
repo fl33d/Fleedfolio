@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Plus, Search, X } from 'lucide-react'
+import { Blocks, Search, X } from 'lucide-react'
 
 import {
   emptyCustomSection,
@@ -139,7 +139,7 @@ export function Elements({ data, onChange }: {
         if (next && window.matchMedia('(min-width: 641px)').matches)
           window.setTimeout(() => searchRef.current?.focus(), 50)
       }}>
-      <Plus className="size-4 el-trigger-icon" aria-hidden="true"/><span className="el-trigger-text">Add</span>
+      <Blocks className="size-4 el-trigger-icon" aria-hidden="true"/><span className="el-trigger-text">Add</span>
     </button>
 
     {open && overlayHost && createPortal(
