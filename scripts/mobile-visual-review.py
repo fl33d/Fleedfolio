@@ -43,6 +43,22 @@ with sync_playwright() as p:
         assert page.get_by_role("button", name="Preview portfolio").count() == 1
         assert page.get_by_role("button", name="Add an element").count() == 1
         assert page.get_by_role("button", name="Publish portfolio").count() == 1
+        # Add and Customise should share one control recipe, while Add stays compact.
+        controls = page.evaluate("""() => {
+          const add=document.querySelector('.dock .el-trigger');
+          const customise=document.querySelector('.dock .cz-trigger:not(.el-trigger)');
+          if(!add || !customise) return null;
+          const props=['borderRadius','borderColor','backgroundColor','color','fontFamily','fontSize','fontWeight'];
+          const read=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();
+            return {styles:Object.fromEntries(props.map(k=>[k,s[k]])),width:r.width,height:r.height};};
+          return {add:read(add),customise:read(customise)};
+        }""")
+        assert controls, "Both dock controls must be present"
+        assert controls["add"]["styles"] == controls["customise"]["styles"], f"Add and Customise have diverged visually: {controls}"
+        expected_height = 38 if width <= 640 else 40
+        assert abs(controls["add"]["height"]-expected_height) <= 1, f"Add control size changed: {controls}"
+        assert page.locator(".dock-morph-mark").count() == 0, "Detached mode dot has returned"
+        assert page.locator(".dock .el-trigger svg").count() == 1, "Add should use a proper block-library icon"
         if width <= 390:
             assert page.locator(".dock .dock-action-label:visible").count() == 0, "Mobile toolbar has text labels"
             assert page.locator(".dock .dock-help:visible,.dock .dock-reset:visible,.dock .dock-cv:visible").count() == 0
