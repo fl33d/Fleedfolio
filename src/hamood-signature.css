@@ -850,7 +850,7 @@ body { -webkit-tap-highlight-color: transparent; }
   gap: 9px;
   padding: 0 17px;
   border: 1px solid rgba(247,247,248,.19);
-  border-radius: 19px;
+  border-radius: 21px;
   background:
     linear-gradient(145deg, rgba(255,255,255,.105), transparent 43%),
     linear-gradient(120deg, rgba(167,171,194,.035), transparent 58%),
