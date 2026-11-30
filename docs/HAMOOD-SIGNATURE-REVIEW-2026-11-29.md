@@ -92,3 +92,16 @@ The Fleed ecosystem shares **Hamood's visual identity**, not a single interactio
 The user experience must remain native to each product's actual job. Fleedfolio is a canvas/editor with an immersive dock and contextual shelves; Studeed is a guided learning environment with unit paths, retries, worked support and focused sessions; FleedAI is an operational workbench with real run inspection, routing and memory controls; Fleed is an editorial project index. Never add a shared sidebar, dock, dashboard, command palette or workflow simply for visual consistency. Each visible interaction must help the product's real user task, respond clearly to input, and work with keyboard, pointer and touch where appropriate.
 
 **Interactive does not mean noisy.** A useful interaction has an understandable state, a clear response, a way to reverse or recover, and a reduced-motion fallback. The star is a restrained active-state instrument that can morph into a related shape; it is not a universal logo, a sparkle trail or a substitute for a text label. Use richer interactions where they improve the workflow, not decorative animation on every surface.
+
+
+## Portfolio content — evidence over performance
+
+The portfolio is a place to make real work easy to inspect, not to manufacture an impressive persona.
+
+- Prefer a small number of meaningful projects with clear descriptions, the creator's actual contribution, and a working demo or source link where available.
+- Avoid generic claims such as being passionate about crafting beautiful experiences, unverified superlatives, inflated impact metrics, and boilerplate descriptions.
+- Do not foreground framework names, technology badges, language-logo walls, editor badges, contribution-score widgets or popularity counters as substitutes for evidence.
+- Do not prompt creators to publish private hobbies, personal goals, reading lists, knowledge graphs, detailed location or other personal information that isn't needed to understand their work.
+- A role and concise introduction are optional context. They should not crowd out the work itself.
+- Empty-state and helper copy should use ordinary language, ask for concrete details and avoid corporate or AI-like phrasing.
+- Keep all claims user-authored. Never fabricate customers, testimonials, metrics, project outcomes or experience.

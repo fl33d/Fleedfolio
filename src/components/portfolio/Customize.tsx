@@ -183,7 +183,7 @@ export function Customize({
     <div ref={root} className="cz">
       <button
         ref={trigger}
-        className={cn('cz-trigger', open && 'is-open')}
+        className={cn('cz-trigger dock-control', open && 'is-open')}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label="Customise your portfolio"

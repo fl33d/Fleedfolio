@@ -67,7 +67,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
   const showEducation = shown('education') && (editing || education.length > 0)
   const showContact = shown('contact') && (editing || hasContact)
 
-  const firstSection = showAbout ? 'about' : showWork ? 'work' : showExperience ? 'experience' : showEducation ? 'education' : showContact ? 'contact' : 'top'
+  const firstSection = showWork ? 'work' : showAbout ? 'about' : showExperience ? 'experience' : showEducation ? 'education' : showContact ? 'contact' : 'top'
   // Long names need proportionate type regardless of which expression is active.
   // The same fit class is used for the editable field and the published title.
   const nameWords = data.name.trim().split(/\s+/)
@@ -119,7 +119,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
               <Field
                 value={data.role}
                 onChange={(v) => set('role', v)}
-                placeholder="Designer, developer, artist…"
+                placeholder="e.g. Full-stack developer"
                 label="Role"
                 maxLength={120}
               />
@@ -133,7 +133,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
               <Field
                 value={data.tagline}
                 onChange={(v) => set('tagline', v)}
-                placeholder="What you make, and what matters to you."
+                placeholder="A clear introduction to the work you do."
                 label="Tagline"
                 maxLength={280}
                 multiline
@@ -183,57 +183,6 @@ export function Portfolio({ data, editing, onChange }: Props) {
         </ScrollLink>
       </section>
 
-      {/* Skills */}
-      {shown('skills') && (
-        editing ? (
-          <SkillEditor skills={data.skills} socials={data.socials}
-            layout={data.theme.skillLayout} labels={data.theme.skillLabels}
-            onChange={(s) => set('skills', s)} />
-        ) : data.skills.length > 0 ? (
-          <section className="pf-skills" aria-label="Skills and tools">
-            <span className="pf-skills-heading">Skills & tools</span>
-            <SkillRail skills={data.skills} layout={data.theme.skillLayout} labels={data.theme.skillLabels} />
-          </section>
-        ) : null
-      )}
-
-      {/* About */}
-      {showAbout && (
-        <Section
-          id="about"
-          number={nextNumber()}
-          title={labels.about}
-          editing={editing}
-          onTitle={(v) => setLabel('about', v)}
-        >
-          <div className={cn('pf-about-wrap slot-host', data.aboutImage && 'has-image')}>
-          <Reveal className="pf-about">
-            {editing ? (
-              <Field
-                value={data.about}
-                onChange={(v) => set('about', v)}
-                placeholder="A little about your background, interests and work."
-                label="About"
-                maxLength={3000}
-                multiline
-              />
-            ) : (
-              data.about.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)
-            )}
-          </Reveal>
-          <Reveal delay={150} className="pf-about-image">
-            <ImageSlot
-              src={data.aboutImage}
-              onChange={(v) => set('aboutImage', v)}
-              editing={editing}
-              alt={labels.about}
-              shape="portrait"
-            />
-          </Reveal>
-          </div>
-        </Section>
-      )}
-
       {/* Work */}
       {showWork ? (
         <Section
@@ -281,7 +230,7 @@ export function Portfolio({ data, editing, onChange }: Props) {
                           <Field
                             value={p.description}
                             onChange={(v) => updateItem('projects', p.id, { description: v })}
-                            placeholder="Briefly describe the project and what you did."
+                            placeholder="What did you build, what did it solve, and what was your part?"
                             maxLength={800}
                             multiline
                           />
@@ -360,6 +309,57 @@ export function Portfolio({ data, editing, onChange }: Props) {
           )}
         </Section>
       ) : null}
+
+      {/* About */}
+      {showAbout && (
+        <Section
+          id="about"
+          number={nextNumber()}
+          title={labels.about}
+          editing={editing}
+          onTitle={(v) => setLabel('about', v)}
+        >
+          <div className={cn('pf-about-wrap slot-host', data.aboutImage && 'has-image')}>
+          <Reveal className="pf-about">
+            {editing ? (
+              <Field
+                value={data.about}
+                onChange={(v) => set('about', v)}
+                placeholder="Give useful context about your work and experience."
+                label="About"
+                maxLength={3000}
+                multiline
+              />
+            ) : (
+              data.about.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)
+            )}
+          </Reveal>
+          <Reveal delay={150} className="pf-about-image">
+            <ImageSlot
+              src={data.aboutImage}
+              onChange={(v) => set('aboutImage', v)}
+              editing={editing}
+              alt={labels.about}
+              shape="portrait"
+            />
+          </Reveal>
+          </div>
+        </Section>
+      )}
+
+      {/* Skills */}
+      {shown('skills') && (
+        editing ? (
+          <SkillEditor skills={data.skills} socials={data.socials}
+            layout={data.theme.skillLayout} labels={data.theme.skillLabels}
+            onChange={(s) => set('skills', s)} />
+        ) : data.skills.length > 0 ? (
+          <section className="pf-skills" aria-label="Skills and tools">
+            <span className="pf-skills-heading">Skills & tools</span>
+            <SkillRail skills={data.skills} layout={data.theme.skillLayout} labels={data.theme.skillLabels} />
+          </section>
+        ) : null
+      )}
 
       {/* Experience */}
       {showExperience ? (

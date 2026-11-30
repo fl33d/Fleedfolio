@@ -43,6 +43,22 @@ with sync_playwright() as p:
         assert page.get_by_role("button", name="Preview portfolio").count() == 1
         assert page.get_by_role("button", name="Add an element").count() == 1
         assert page.get_by_role("button", name="Publish portfolio").count() == 1
+        # Add and Customise should share one control recipe, while Add stays compact.
+        controls = page.evaluate("""() => {
+          const add=document.querySelector('.dock .el-trigger');
+          const customise=document.querySelector('.dock .cz-trigger:not(.el-trigger)');
+          if(!add || !customise) return null;
+          const props=['borderRadius','borderColor','backgroundColor','color','fontFamily','fontSize','fontWeight'];
+          const read=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();
+            return {styles:Object.fromEntries(props.map(k=>[k,s[k]])),width:r.width,height:r.height};};
+          return {add:read(add),customise:read(customise)};
+        }""")
+        assert controls, "Both dock controls must be present"
+        assert controls["add"]["styles"] == controls["customise"]["styles"], f"Add and Customise have diverged visually: {controls}"
+        expected_height = 44 if width <= 640 else 40
+        assert abs(controls["add"]["height"]-expected_height) <= 1, f"Add control size changed: {controls}"
+        assert page.locator(".dock-morph-mark").count() == 0, "Detached mode dot has returned"
+        assert page.locator(".dock .el-trigger svg").count() == 1, "Add should use a proper block-library icon"
         if width <= 390:
             assert page.locator(".dock .dock-action-label:visible").count() == 0, "Mobile toolbar has text labels"
             assert page.locator(".dock .dock-help:visible,.dock .dock-reset:visible,.dock .dock-cv:visible").count() == 0
@@ -68,6 +84,9 @@ with sync_playwright() as p:
             panelBlur:s.backdropFilter || s.webkitBackdropFilter,
             dockBlur:ds.backdropFilter || ds.webkitBackdropFilter,
             background:s.backgroundColor,
+            panelRadius:s.borderRadius,
+            panelBorder:s.borderColor,
+            panelShadow:s.boxShadow,
             left:r.left,right:r.right,top:r.top,bottom:r.bottom,
             dockTop:d.top
           };
@@ -97,6 +116,15 @@ with sync_playwright() as p:
             bounds = panel.bounding_box()
             assert bounds, "Library is not laid out"
             assert bounds["x"] >= -2 and bounds["x"] + bounds["width"] <= width + 2, f"Library outside viewport: {bounds}"
+            # Capture after the same sheet entrance animation has settled.
+            panel.evaluate("async el => { await Promise.all(el.getAnimations().map(a => a.finished)); }")
+            add_surface = panel.evaluate("el => { const s=getComputedStyle(el); return {background:s.backgroundColor,blur:s.backdropFilter || s.webkitBackdropFilter,opacity:s.opacity,radius:s.borderRadius,border:s.borderColor,shadow:s.boxShadow}; }")
+            assert add_surface["opacity"] == "1", f"Add sheet screenshot captured before entrance completed: {add_surface}"
+            assert add_surface["background"] == sheet["background"], f"Add and Customise backgrounds differ: Add={add_surface}; Customise={sheet}"
+            assert add_surface["blur"] == sheet["panelBlur"], f"Add and Customise backdrop blur differs: Add={add_surface}; Customise={sheet}"
+            assert add_surface["radius"] == sheet["panelRadius"], f"Add and Customise corner radii differ: Add={add_surface}; Customise={sheet}"
+            assert add_surface["border"] == sheet["panelBorder"], f"Add and Customise borders differ: Add={add_surface}; Customise={sheet}"
+            assert add_surface["shadow"] == sheet["panelShadow"], f"Add and Customise shadows differ: Add={add_surface}; Customise={sheet}"
             page.screenshot(path=str(OUT / f"shelf-{width}.png"))
             panel.locator("input[type=search]").fill("Freeform")
             assert panel.locator(".el-option-action:visible").count() == 1
@@ -200,7 +228,7 @@ with sync_playwright() as p:
 
         if width == 1440:
             page.get_by_role("textbox", name="Name").fill("Alex Morgan")
-            page.get_by_placeholder("Designer, developer, artist…").fill("Creative engineer")
+            page.locator(".pf-role textarea").fill("Creative engineer")
             page.get_by_role("textbox", name="Tagline").fill("Making digital things worth feeling.")
             page.get_by_role("button", name="Customise your portfolio").click()
             looks = {

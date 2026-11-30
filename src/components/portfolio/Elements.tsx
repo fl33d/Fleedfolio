@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Plus, Search, X } from 'lucide-react'
+import { Blocks, Search, X } from 'lucide-react'
 
 import {
   emptyCustomSection,
@@ -131,7 +131,7 @@ export function Elements({ data, onChange }: {
   const overlayHost = typeof document === 'undefined' ? null : document.getElementById('fleed-overlay-root')
 
   return <div ref={root} className="el-root">
-    <button ref={triggerRef} type="button" className="cz-trigger el-trigger"
+    <button ref={triggerRef} type="button" className="cz-trigger el-trigger dock-control"
       aria-label="Add an element" aria-haspopup="dialog" aria-expanded={open}
       title="Add a section" onClick={() => {
         const next = !open
@@ -139,7 +139,7 @@ export function Elements({ data, onChange }: {
         if (next && window.matchMedia('(min-width: 641px)').matches)
           window.setTimeout(() => searchRef.current?.focus(), 50)
       }}>
-      <Plus className="size-4 el-trigger-icon" aria-hidden="true"/><span className="el-trigger-text">Add</span>
+      <Blocks className="size-4 el-trigger-icon" aria-hidden="true"/><span className="el-trigger-text">Add</span>
     </button>
 
     {open && overlayHost && createPortal(

@@ -212,7 +212,6 @@ function Editor() {
         <div className="dock-mode-group">
           <div className="dock-toggle" role="group" aria-label="Editor mode">
             <span className={cn('dock-toggle-pill', (!editing || cvOpen) && 'is-right')} />
-            <span className={cn('dock-morph-mark', (!editing || cvOpen) && 'is-preview')} aria-hidden="true" />
             <button type="button" aria-label="Edit portfolio" title="Edit" aria-pressed={editing && !cvOpen} onClick={() => switchMode(true)}>
               <PenLine className="size-4" aria-hidden="true" /><span className="dock-action-label">Edit</span>
             </button>

@@ -125,43 +125,6 @@
 .app .dock-toggle button:active { transform: scale(.97); }
 .app .dock-toggle button svg { width: 15px; height: 15px; stroke-width: 1.8; }
 
-/* The single state mark changes shape instead of multiplying sparkle decoration. */
-.app .dock-morph-mark {
-  position: absolute;
-  z-index: 2;
-  left: 25%;
-  bottom: 4px;
-  width: 7px;
-  height: 7px;
-  translate: -50% 0;
-  background: var(--hf-slate);
-  clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%);
-  filter: drop-shadow(0 0 4px rgba(167,171,194,.48));
-  pointer-events: none;
-  transition:
-    left .48s var(--hf-ease),
-    clip-path .48s var(--hf-ease),
-    transform .48s var(--hf-ease),
-    background .3s ease,
-    opacity .2s ease;
-}
-.app .dock-morph-mark.is-preview {
-  left: 75%;
-  transform: rotate(45deg) scale(.9);
-  clip-path: polygon(50% 4%, 78% 22%, 96% 50%, 78% 78%, 50% 96%, 22% 78%, 4% 50%, 22% 22%);
-}
-.app .dock:has(.el-trigger[aria-expanded=true]) .dock-morph-mark {
-  transform: rotate(22.5deg) scale(.92);
-  clip-path: polygon(50% 0%, 70% 30%, 100% 50%, 70% 70%, 50% 100%, 30% 70%, 0% 50%, 30% 30%);
-  background: #d5d6e2;
-}
-.app .dock:has(.cz-trigger:not(.el-trigger)[aria-expanded=true]) .dock-morph-mark {
-  transform: rotate(45deg) scale(.86);
-  clip-path: polygon(50% 6%, 82% 18%, 94% 50%, 82% 82%, 50% 94%, 18% 82%, 6% 50%, 18% 18%);
-  background: #c6c8d8;
-}
-.app .dock[data-cv-open=true] .dock-morph-mark { opacity: .35; }
-
 .app .dock-sep {
   display: block;
   width: 1px;
@@ -707,11 +670,134 @@
   }
 }
 
-/* Keep the element shelf distinct from the customise inspector. */
-.cz-panel.fleed-elements-panel {
+
+
+/* Fluid interaction pass — motion follows the work and never competes with it. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body { -webkit-tap-highlight-color: transparent; }
+.mode-swap {
+  animation: hf-canvas-arrive .3s var(--hf-ease) both;
+}
+@keyframes hf-canvas-arrive {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.cz-panel.fleed-customize-panel {
+  transform-origin: 50% 100%;
+  animation: hf-sheet-arrive .24s var(--hf-ease) both;
+}
+@keyframes hf-sheet-arrive {
+  from { opacity: 0; translate: 0 9px; scale: .99; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+.app .dock-control,
+.app .dock-toggle button,
+.app .dock .dock-publish,
+.app .dock .dock-hide {
+  touch-action: manipulation;
+}
+.app .dock-control:active,
+.app .dock-toggle button:active,
+.app .dock .dock-hide:active,
+.app .dock .dock-publish:active:not(:disabled) {
+  transition-duration: .08s;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .app .dock .dock-control:hover { translate: 0 -1px; }
+  .app .dock .dock-toggle button:hover { color: #fff; }
+  .fleed-customize-panel .cz-utility:hover { translate: 0 -1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mode-swap,
+  .cz-panel.fleed-customize-panel { animation: none !important; }
+}
+
+
+/* One shared recipe for both dock entry points; sizing stays independently compact. */
+.app .dock .dock-control {
+  height: 40px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(247,247,248,.10);
+  border-radius: 13px;
+  background: rgba(247,247,248,.035);
+  color: rgba(247,247,248,.78);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+  font: 550 12px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  transition:
+    color .2s ease,
+    border-color .2s ease,
+    background .2s ease,
+    box-shadow .2s ease,
+    transform .28s var(--hf-spring);
+}
+.app .dock .dock-control:hover,
+.app .dock .dock-control[aria-expanded=true],
+.app .dock .dock-control.is-open {
+  color: #fff;
+  border-color: rgba(247,247,248,.17);
+  background: rgba(247,247,248,.085);
+  box-shadow: inset 0 1px rgba(255,255,255,.055), 0 3px 10px rgba(0,0,0,.12);
+}
+.app .dock .dock-control:active { transform: scale(.975); }
+.app .dock .dock-control:focus-visible {
+  outline: 2px solid #a7abc2;
+  outline-offset: 3px;
+}
+.app .dock .dock-control > svg:first-child {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  stroke-width: 1.8;
+}
+/* Add keeps its original compact width; only the shared visual recipe changes. */
+.app .dock .el-trigger {
+  width: auto;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 11px;
+}
+@media (max-width: 640px) {
+  .app .dock .dock-control {
+    height: 44px;
+    min-height: 44px;
+    border-radius: 11px;
+  }
+  .app .dock .el-trigger {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+}
+@media (max-width: 360px) {
+  .app .dock .el-trigger { width: 34px; min-width: 34px; }
+}
+
+
+/* The older compact-sheet rule changes Add's background independently.
+   Keep its compact geometry, but make its glass material identical to Customise. */
+.cz-panel.fleed-customize-panel:has(.el-compact-heading) {
+  border-radius: 22px;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.075), transparent 48%),
-    rgba(17,17,20,.88);
-  -webkit-backdrop-filter: blur(42px) saturate(1.34) contrast(1.04);
-  backdrop-filter: blur(42px) saturate(1.34) contrast(1.04);
+    linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%),
+    rgba(17,17,20,.87);
+}
+
+
+/* Canvas controls get the same quiet tactile response as the dock. */
+.app .portfolio button:not(:disabled) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition-timing-function: var(--hf-ease);
+}
+.app .portfolio button:not(:disabled):active {
+  transform: scale(.985);
+  transition-duration: .08s;
 }
