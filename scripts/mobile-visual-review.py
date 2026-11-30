@@ -55,7 +55,7 @@ with sync_playwright() as p:
         }""")
         assert controls, "Both dock controls must be present"
         assert controls["add"]["styles"] == controls["customise"]["styles"], f"Add and Customise have diverged visually: {controls}"
-        expected_height = 38 if width <= 640 else 40
+        expected_height = 44 if width <= 640 else 40
         assert abs(controls["add"]["height"]-expected_height) <= 1, f"Add control size changed: {controls}"
         assert page.locator(".dock-morph-mark").count() == 0, "Detached mode dot has returned"
         assert page.locator(".dock .el-trigger svg").count() == 1, "Add should use a proper block-library icon"
