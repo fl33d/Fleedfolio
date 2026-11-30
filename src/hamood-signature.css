@@ -779,3 +779,12 @@ body { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 360px) {
   .app .dock .el-trigger { width: 34px; min-width: 34px; }
 }
+
+
+/* The older compact-sheet rule changes Add's background independently.
+   Keep its compact geometry, but make its glass material identical to Customise. */
+.cz-panel.fleed-customize-panel:has(.el-compact-heading) {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%),
+    rgba(17,17,20,.87);
+}
