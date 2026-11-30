@@ -789,3 +789,15 @@ body { -webkit-tap-highlight-color: transparent; }
     linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%),
     rgba(17,17,20,.87);
 }
+
+
+/* Canvas controls get the same quiet tactile response as the dock. */
+.app .portfolio button:not(:disabled) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition-timing-function: var(--hf-ease);
+}
+.app .portfolio button:not(:disabled):active {
+  transform: scale(.985);
+  transition-duration: .08s;
+}
