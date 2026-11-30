@@ -953,3 +953,18 @@ body { -webkit-tap-highlight-color: transparent; }
     transition: none !important;
   }
 }
+
+
+/* Re-apply the accessibility fallback after the enhanced glass definitions.
+   This must come last so the stronger glass recipe never defeats the user's
+   reduced-transparency preference. */
+@media (prefers-reduced-transparency: reduce) {
+  .app .dock.chrome,
+  .app .dock-reopen.chrome,
+  .cz-panel.fleed-customize-panel,
+  [data-slot='dialog-content'].fleed-frosted-dialog {
+    background: #111114 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
