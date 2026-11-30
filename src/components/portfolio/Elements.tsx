@@ -131,7 +131,7 @@ export function Elements({ data, onChange }: {
   const overlayHost = typeof document === 'undefined' ? null : document.getElementById('fleed-overlay-root')
 
   return <div ref={root} className="el-root">
-    <button ref={triggerRef} type="button" className="cz-trigger el-trigger"
+    <button ref={triggerRef} type="button" className="cz-trigger el-trigger dock-control"
       aria-label="Add an element" aria-haspopup="dialog" aria-expanded={open}
       title="Add a section" onClick={() => {
         const next = !open
